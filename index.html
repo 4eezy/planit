@@ -21,10 +21,26 @@
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" href="fonts/ArchivoCondensed-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+// TikTok's own browser blocks the App Store, so there a bar says how to get out.
+// Outside it, on an iPhone, /tiktok goes straight to the App Store, once.
+(() => {
+  const inside = /tiktok|musical_ly|bytedance|trill/i.test(navigator.userAgent) || location.search === '?preview';
+  const link = /\/tiktok(\.html)?\/?$/.test(location.pathname);
+  if (inside) {
+    document.documentElement.classList.add('tiktok');
+    if (!link && location.protocol === 'https:') try { history.replaceState(null, '', '/tiktok' + location.search); } catch {}
+  } else if (link && /iPhone|iPad|iPod/.test(navigator.userAgent)) {
+    try { if (sessionStorage.sent) return; sessionStorage.sent = 1; } catch { return; }
+    location.href = 'https://apps.apple.com/us/app/planit-curated-nyc-guides/id6799563768';
+  }
+})();
+</script>
 <link rel="stylesheet" href="style.css">
 <script src="motion.js" defer></script>
 </head>
 <body>
+<p class="out">Tap <b aria-label="the menu">•••</b> then “Open in browser” <svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="M2 12 12 2M4 2h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
 <main>
   <section class="hero" data-scroll>
     <div class="lead">
@@ -129,7 +145,6 @@
     <a href="https://planit-nyc.4eezy.workers.dev/terms.html">Terms</a>
     <a href="https://planit-nyc.4eezy.workers.dev/">Support</a>
   </nav>
-  <p>Apple, the Apple logo, iPhone and App Store are trademarks of Apple Inc.</p>
 </footer>
 </body>
 </html>

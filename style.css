@@ -32,6 +32,15 @@ h2{font-size:var(--h2);line-height:1.08;letter-spacing:-.015em}
 /* the shadow image is padded by 30% of the phone's width on every side */
 .phone .shadow{position:absolute;max-width:none;width:160%;left:-30%;top:calc(-30%/var(--r))}
 
+/* Only in TikTok's browser. The arrow points at its ••• button, top right. */
+.out{display:none}
+.tiktok .out{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:flex-end;gap:6px;height:48px;padding:0 20px;background:var(--cover);color:var(--cream);font-size:16px;line-height:1;white-space:nowrap}
+.out b{font-weight:600;letter-spacing:1px}
+.out svg{margin-left:4px}
+.tiktok.nudge .out svg{animation:nudge .5s ease-in-out 3 alternate}
+@keyframes nudge{to{transform:translate(4px,-4px)}}
+@media (prefers-reduced-motion:reduce){.tiktok.nudge .out svg{animation:none}}
+
 /* Hero */
 .hero{position:relative;height:860px;overflow:hidden;overflow:clip}
 .lead{position:relative;z-index:5;display:flex;flex-direction:column;align-items:center;text-align:center;padding:136px var(--gutter) 0}
@@ -122,8 +131,7 @@ footer{border-top:1px solid var(--rule);padding:16px var(--gutter) 32px;font-siz
 footer nav{display:flex;justify-content:center;gap:16px}
 footer a{display:flex;align-items:center;min-height:44px;padding:0 8px;text-decoration:none}
 footer a:hover{text-decoration:underline;text-underline-offset:4px}
-footer p{margin-top:8px;text-align:center;font:400 13px/1.45 system-ui,sans-serif;color:var(--muted);text-wrap:balance}
 @media (min-width:1000px){
   footer{display:flex;align-items:center;justify-content:space-between;padding-block:24px}
-  footer nav{margin-left:-8px}footer p{margin:0;text-align:right}
+  footer nav{margin-left:-8px}
 }

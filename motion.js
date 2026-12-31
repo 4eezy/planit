@@ -1,3 +1,9 @@
+// In TikTok, a tap on the badge gets nowhere: point at the way out.
+if (document.documentElement.classList.contains('tiktok')) for (const b of document.querySelectorAll('.badge')) b.addEventListener('click', () => {
+  const c = document.documentElement.classList;
+  c.remove('nudge'); void document.body.offsetWidth; c.add('nudge');
+});
+
 // Load everything that shows at this width straight away, so nothing is blank on a fast scroll.
 for (const i of document.querySelectorAll('img[loading=lazy]')) if (i.getClientRects().length) i.loading = 'eager';
 
