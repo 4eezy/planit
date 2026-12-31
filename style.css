@@ -34,7 +34,7 @@ h2{font-size:var(--h2);line-height:1.08;letter-spacing:-.015em}
 
 /* Only in TikTok's browser. The arrow points at its ••• button, top right. */
 .out{display:none}
-.tiktok .out{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:flex-end;gap:6px;height:48px;padding:0 20px;background:var(--cover);color:var(--cream);font-size:16px;line-height:1;white-space:nowrap}
+.tiktok .out{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:flex-end;gap:.35em;height:48px;padding:0 20px;background:var(--cover);color:var(--cream);font-size:min(16px,4.05vw);line-height:1;white-space:nowrap}
 .out b{font-weight:600;letter-spacing:1px}
 .out svg{margin-left:4px}
 .tiktok.nudge .out svg{animation:nudge .5s ease-in-out 3 alternate}
