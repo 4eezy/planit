@@ -1,6 +1,5 @@
 #!/bin/sh
-# Puts the page on https://planitnyc.pages.dev (Cloudflare Pages). The old
-# 4eezy.github.io/planit address forwards there from the `forward` branch.
+# Puts the page on https://planitnyc.pages.dev (Cloudflare Pages).
 set -e
 cd "$(dirname "$0")"
 out=$(mktemp -d)
