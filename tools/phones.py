@@ -6,7 +6,7 @@ HERE = pathlib.Path(__file__).parent; OUT = HERE.parent / 'img'; SRC = pathlib.P
 # name: (screen, pitch, yaw, roll)
 POSES = {
   'hero-front': ('discover', 6, -20, 5), 'hero-back': ('feed', 6, 20, -5),
-  'plan': ('plan', 6, 22, -4), 'search': ('search', 6, -22, 4),
+  'plan': ('plan-forty', 6, 22, -4), 'search': ('search', 6, -22, 4),
   'builder': ('builder', 6, 22, -4), 'map': ('map', 6, -22, 4),
 }
 ONLY = sys.argv[2:]

@@ -1,3 +1,6 @@
+// Load everything that shows at this width straight away, so nothing is blank on a fast scroll.
+for (const i of document.querySelectorAll('img[loading=lazy]')) if (i.getClientRects().length) i.loading = 'eager';
+
 // Gentle parallax: --s follows the scroll per section, --x/--y follow the mouse.
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
